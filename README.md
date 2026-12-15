@@ -10,7 +10,7 @@
 
 ## Requirements
 
-- Legends 20.0.7 or later, MSU 1.9.0 or later, Modern Hooks 0.7.0 or later, and [Nested Tooltips](https://github.com/MSUTeam/nested-tooltips/releases) 0.5.6 or later. Those are the tested versions.
+- Legends 20.0.7 or later, MSU 1.9.0 or later, Modern Hooks 0.7.0 or later, and [Nested Tooltips](https://github.com/MSUTeam/nested-tooltips/releases) 0.5.6 or later. Tested with Legends 20.0.8, MSU 1.9.0, Modern Hooks 0.7.0 and Nested Tooltips 0.5.6.
 
 ## Install
 
@@ -26,7 +26,7 @@ Open an [issue](https://github.com/joohk/bb-legends-tooltips/issues/new/choose):
 
 ## For modders
 
-Other mods can link their own text, add their own words and adjust the rules: see [For Modders](docs/wiki/For-Modders.md). The mod is in `mod/`: `scripts/` (registration) and `mod_nt_legends/` (the fixes, the linker, perk groups, the settings and the API).
+Other mods can link their own text, add their own words and adjust the rules: see [For Modders](docs/wiki/For-Modders.md). The mod is in `mod/`: `scripts/` (registration), `mod_nt_legends/` (the fixes, the linker, perk groups, the settings and the API) and `ui/` (a fix for Nested Tooltips' UI code).
 
 ## License
 

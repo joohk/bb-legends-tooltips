@@ -2,7 +2,7 @@
 // Legends mod, and links the names of perks, skills, effects and so on inside Legends' tooltips.
 ::NTLegends <- {
 	ID = "mod_nt_legends",
-	Version = "0.1.2",
+	Version = "0.1.3",
 	Name = "Nested Tooltips for Legends",
 	LogPrefix = "[NTL] ",
 
@@ -18,6 +18,9 @@
 
 // After the frameworks and Legends; before Legends' compatibility check, which shows its popups.
 ::NTLegends.MH.queue(">mod_msu", ">mod_nested_tooltips", ">mod_legends", "<mod_legends_compat_check", function() {
+	// Fixes for Nested Tooltips' UI code (armor and helmets with layers): registered here, after Nested Tooltips' queue
+	// function registers its nested_tooltips.js, so the page loads this file after it
+	::Hooks.registerJS("ui/mods/mod_nt_legends/nested_tooltips_fixes.js");
 	::NTLegends.Mod <- ::MSU.Class.Mod(::NTLegends.ID, ::NTLegends.Version, ::NTLegends.Name);
 
 	// Log the error instead of breaking the tooltip or game code we sit in.

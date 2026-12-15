@@ -14,11 +14,13 @@
 
 **Why are there no links in the main menu?** The links need a campaign. Start or load one.
 
+**My armor or helmet shows no tooltip.** That's armor or a helmet with layers (mail, a cloak, a visor ...): Nested Tooltips alone can't show their tooltips. Version 0.1.3 of this add-on fixes it: [update](https://github.com/joohk/bb-legends-tooltips/releases/latest). Your `log.html` shows which version you have: `Nested Tooltips for Legends 0.1.3 loaded`. If it still happens with 0.1.3 or later, please [open an issue](https://github.com/joohk/bb-legends-tooltips/issues) with your `log.html`.
+
 ## Installing
 
 **Do I need Nested Tooltips too?** Yes. This mod uses it to show the tooltips: install both. See [Install](Getting-Started.md#install).
 
-**Legends says Nested Tooltips is incompatible.** Without this add-on, it is: perk links break, and the colors in nested skill tooltips are lost. This add-on fixes both, but Legends still doesn't officially support Nested Tooltips. So at every start, in place of Legends' warning that Nested Tooltips "will crash your game", the add-on shows its own notice: it's a stand-in until Legends supports Nested Tooltips, and you use it at your own risk. Click **Ok**. If you still see Legends' warning, check that `mod_nt_legends.zip` is in your `data` folder. If it is, please [open an issue](https://github.com/joohk/bb-legends-tooltips/issues) with your `log.html`.
+**Legends says Nested Tooltips is incompatible.** Without this add-on, it is: perk links break, the colors in nested skill tooltips are lost, armor and helmets with layers show no tooltip, and events can't list the weapons, armor and helmets you get. This add-on fixes these, but Legends still doesn't officially support Nested Tooltips. So at every start, in place of Legends' warning that Nested Tooltips "will crash your game", the add-on shows its own notice: it's a stand-in until Legends supports Nested Tooltips, and you use it at your own risk. Click **Ok**. If you still see Legends' warning, check that `mod_nt_legends.zip` is in your `data` folder. If it is, please [open an issue](https://github.com/joohk/bb-legends-tooltips/issues) with your `log.html`.
 
 **A tooltip won't go away.** Left-click it to close the newest tooltip, or right-click to close them all.
 

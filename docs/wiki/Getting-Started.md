@@ -9,7 +9,7 @@
 | Modern Hooks | 0.7.0 or later | [Modern Hooks' releases](https://github.com/MSUTeam/Modern-Hooks/releases) |
 | Nested Tooltips | 0.5.6 or later | [Nested Tooltips' releases](https://github.com/MSUTeam/nested-tooltips/releases): `mod_nested_tooltips-<version>.zip` |
 
-The versions in this table are the ones it was tested with. Legends updates often: the names come from Legends' own data, so a new Legends version's perks and effects are linked without an update of this mod. If something breaks after a Legends update, please [say so](https://github.com/joohk/bb-legends-tooltips/issues).
+The versions in this table are the ones it was first tested with; 0.1.3 was tested with Legends 20.0.8. Legends updates often: the names come from Legends' own data, so a new Legends version's perks and effects are linked without an update of this mod. If something breaks after a Legends update, please [say so](https://github.com/joohk/bb-legends-tooltips/issues).
 
 ## Install
 
@@ -23,7 +23,7 @@ The versions in this table are the ones it was tested with. Legends updates ofte
 
 It's **safe to add to a campaign in progress**, and **safe to remove** from one: the mod keeps nothing in your saves except its settings, which MSU stores there for every mod. If you remove this mod but keep Nested Tooltips, Legends' warning comes back, and Nested Tooltips' perk links break on Legends again.
 
-> Building it yourself: zip the contents of the [repository](https://github.com/joohk/bb-legends-tooltips)'s `mod/` folder (`scripts/` and `mod_nt_legends/`) into `mod_nt_legends.zip`.
+> Building it yourself: zip the contents of the [repository](https://github.com/joohk/bb-legends-tooltips)'s `mod/` folder (`scripts/`, `mod_nt_legends/` and `ui/`) into `mod_nt_legends.zip`.
 
 ## Using nested tooltips
 

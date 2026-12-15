@@ -1,6 +1,13 @@
 # Changelog
 
-What came in with each version. The current version is **0.1.2**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+What came in with each version. The current version is **0.1.3**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+
+## 0.1.3
+
+Tested with Legends 20.0.8, MSU 1.9.0, Modern Hooks 0.7.0 and Nested Tooltips 0.5.6.
+
+- **Armor and helmets with layers show their tooltips.** With Nested Tooltips installed, armor or a helmet with layers (mail, a cloak, a visor ...) showed no tooltip at all, on Legends 20.0.7 and 20.0.8 alike. Nested Tooltips broke on the layers' pictures. Armor and helmets without layers were never affected.
+- **Events and contracts list the weapons, armor and helmets you get.** With Nested Tooltips installed, an event or contract reward that gave you a weapon, armor or a helmet couldn't show its "You gain ..." line, with or without layers. The same fix covers it.
 
 ## 0.1.2
 
