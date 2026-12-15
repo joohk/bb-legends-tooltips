@@ -58,7 +58,7 @@ Another form of a thing's name. `_text` links to the perk or skill script `_scri
 - **The names** are read once per session, at the first world start or load, from Legends' perk defs and from the skill scripts Nested Tooltips registered: about 1,000 names in about 25 ms. A few short hand-kept lists add the other forms Legends uses ("stuns", "daze", "Netted"), keep everyday words plain, and leave out names that mean two things.
 - **Caching.** Each link is made once. Each linked tooltip is kept, keyed by its texts and its own thing, up to a size cap.
 - **Safety.** An error while linking gives back the tooltip as Legends built it, and logs the error. Linking never changes an object's own text: only the copy that goes to the UI.
-- **What the fixes do.** Nested Tooltips' perk links are replaced with one that uses Legends' own perk tooltip (MSU's `Perk` tooltip). Legends' `%...%` templates are filled in for Nested Tooltips' object tooltips. Nested Tooltips is taken off Legends' incompatible list, only for the entry that names no version.
+- **What the fixes do.** Nested Tooltips' perk links are replaced with one that uses Legends' own perk tooltip (MSU's `Perk` tooltip). Legends' `%...%` templates are filled in for Nested Tooltips' object tooltips. Nested Tooltips is taken off Legends' incompatible list, only for the entry that names no version, and this add-on's notice is shown in place of Legends' popup. Set `::NTLegends.ReplaceLegendsWarning = false` before this mod's queue function runs to keep Legends' popup instead.
 
 ## Load order
 

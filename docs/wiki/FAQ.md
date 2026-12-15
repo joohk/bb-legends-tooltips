@@ -18,7 +18,7 @@
 
 **Do I need Nested Tooltips too?** Yes. This mod uses it to show the tooltips: install both. See [Install](Getting-Started.md#install).
 
-**Legends says Nested Tooltips is incompatible.** Without this mod, it is: perk links break, and the colors in nested skill tooltips are lost. This mod fixes both and takes the warning away. If you still see it, check that `mod_nt_legends.zip` is in your `data` folder. If it is, please [open an issue](https://github.com/joohk/bb-legends-tooltips/issues) with your `log.html`.
+**Legends says Nested Tooltips is incompatible.** Without this add-on, it is: perk links break, and the colors in nested skill tooltips are lost. This add-on fixes both, but Legends still doesn't officially support Nested Tooltips. So at every start, in place of Legends' warning that Nested Tooltips "will crash your game", the add-on shows its own notice: it's a stand-in until Legends supports Nested Tooltips, and you use it at your own risk. Click **Ok**. If you still see Legends' warning, check that `mod_nt_legends.zip` is in your `data` folder. If it is, please [open an issue](https://github.com/joohk/bb-legends-tooltips/issues) with your `log.html`.
 
 **A tooltip won't go away.** Left-click it to close the newest tooltip, or right-click to close them all.
 

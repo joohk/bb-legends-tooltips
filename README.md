@@ -1,6 +1,8 @@
 # Nested Tooltips for Legends
 
-**Nested Tooltips for Legends** is a Battle Brothers mod for [Legends](https://github.com/Battle-Brothers-Legends/Legends-public). It turns the names in Legends' tooltips into **links**: hover a perk, a skill, an effect, a trait, an injury, a stat or a perk group named in a tooltip, and its own tooltip opens beside it. Then follow the links in that one too. It is built on the MSU team's [Nested Tooltips](https://github.com/MSUTeam/nested-tooltips), and fixes what keeps that framework from working with Legends.
+**Nested Tooltips for Legends** is a Battle Brothers mod for [Legends](https://github.com/Battle-Brothers-Legends/Legends-public). It turns the names in Legends' tooltips into **links**: hover a perk, a skill, an effect, a trait, an injury, a stat or a perk group named in a tooltip, and its own tooltip opens beside it. Then follow the links in that one too. It's a **compatibility add-on** for [Nested Tooltips](https://github.com/MSUTeam/nested-tooltips), LordMidas's framework from the MSU team: you install Nested Tooltips as it is, and this add-on makes it work with Legends.
+
+> **Use it at your own risk.** Legends doesn't officially support Nested Tooltips, and lists it as incompatible. This add-on is a stand-in until Legends supports Nested Tooltips itself. At start-up it shows a notice that says so, in place of Legends' warning.
 
 **[Download the latest release](https://github.com/joohk/bb-legends-tooltips/releases/latest)** · [The wiki](https://github.com/joohk/bb-legends-tooltips/wiki) · [Install](docs/wiki/Getting-Started.md#install) · [What gets linked](docs/wiki/What-Gets-Linked.md) · [FAQ](docs/wiki/FAQ.md)
 
@@ -14,7 +16,7 @@
 
 1. Download Nested Tooltips (`mod_nested_tooltips-<version>.zip`) from [its releases](https://github.com/MSUTeam/nested-tooltips/releases/latest) and put it in your Battle Brothers `data` folder (on Steam: right-click the game, **Manage > Browse local files**, then `data`). Don't unzip it.
 2. Download `mod_nt_legends.zip` from the [latest release](https://github.com/joohk/bb-legends-tooltips/releases/latest) (under Assets, not "Source code") and put it in the same folder, also without unzipping it. When upgrading, replace the old file.
-3. Start the game: Legends' warning about Nested Tooltips no longer shows. The links appear once you start or load a campaign.
+3. Start the game. Instead of Legends' warning about Nested Tooltips, you'll see this add-on's notice: Legends doesn't officially support Nested Tooltips, and you use it at your own risk. Click **Ok**. The links appear once you start or load a campaign.
 
 Safe to add to a campaign in progress, and to remove from one: delete `mod_nt_legends.zip` from `data`.
 

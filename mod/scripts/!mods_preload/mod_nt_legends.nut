@@ -2,14 +2,15 @@
 // Legends mod, and links the names of perks, skills, effects and so on inside Legends' tooltips.
 ::NTLegends <- {
 	ID = "mod_nt_legends",
-	Version = "0.1.1",
+	Version = "0.1.2",
 	Name = "Nested Tooltips for Legends",
 	LogPrefix = "[NTL] ",
 
 	// Legends lists Nested Tooltips as "hard incompatible" and shows a full-screen popup at every start
-	// ("... is NOT compatible and will crash your game"). This mod fixes what breaks, so it takes that one entry
-	// off Legends' list. Set to false to keep Legends' popup.
-	RemoveLegendsWarning = true
+	// ("... is NOT compatible and will crash your game"). This mod fixes what breaks, but Legends doesn't support
+	// Nested Tooltips either: so in place of Legends' popup it shows its own notice that says so. Set to false to
+	// keep Legends' popup instead.
+	ReplaceLegendsWarning = true
 };
 
 ::NTLegends.MH <- ::Hooks.register(::NTLegends.ID, ::NTLegends.Version, ::NTLegends.Name);

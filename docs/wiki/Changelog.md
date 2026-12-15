@@ -1,6 +1,11 @@
 # Changelog
 
-What came in with each version. The current version is **0.1.1**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+What came in with each version. The current version is **0.1.2**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+
+## 0.1.2
+
+- **A notice in place of Legends' warning.** At start-up, Legends' warning that Nested Tooltips "will crash your game" is replaced with this add-on's own notice: Legends doesn't officially support Nested Tooltips, this add-on is a stand-in until it does, and you use it at your own risk. 0.1.0 and 0.1.1 took the warning away and showed nothing.
+- **Plainer docs.** The wiki and README say that this is a compatibility add-on for Nested Tooltips, and that Legends doesn't officially support it.
 
 ## 0.1.1
 
@@ -11,7 +16,7 @@ What came in with each version. The current version is **0.1.1**; downloads are 
 First release. Tested with Legends 20.0.7, MSU 1.9.0, Modern Hooks 0.7.0 and Nested Tooltips 0.5.6.
 
 - **Links.** Names of perks, active skills, effects, traits, injuries, stats and perk groups in Legends' tooltips open their own tooltips, wherever a campaign shows a tooltip, battles included.
-- **Nested Tooltips works with Legends.** Perk links show Legends' own perk tooltips, with a brother's own numbers when the link is about him. Legends' colors and numbers are filled in inside nested tooltips. Legends' warning about Nested Tooltips is gone.
+- **Nested Tooltips works with Legends.** Perk links show Legends' own perk tooltips, with a brother's own numbers when the link is about him. Legends' colors and numbers are filled in inside nested tooltips. Legends' warning about Nested Tooltips is gone (0.1.2 shows a notice in its place).
 - **Perk groups.** A group's tooltip lists its perks by tier. A background's "Has an aptitude for ..." and a perk's "From the ... perk group" link to it.
 - **Settings.** Switch each kind of link on or off, and link every mention instead of the first.
 - **For modders.** An API to link your own text and to add your own words.

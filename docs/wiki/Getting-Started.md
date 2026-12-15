@@ -17,7 +17,7 @@ The versions in this table are the ones it was tested with. Legends updates ofte
 2. Find your game's `data` folder. On Steam: right-click Battle Brothers, then **Manage > Browse local files**, and open `data`. Your other mods' zips are there.
 3. Download **Nested Tooltips**: the file `mod_nested_tooltips-<version>.zip` from [its releases](https://github.com/MSUTeam/nested-tooltips/releases/latest). Put it in `data` as it is: don't unzip it.
 4. Download **`mod_nt_legends.zip`** from the [latest release](https://github.com/joohk/bb-legends-tooltips/releases/latest): the zip under "Assets", not "Source code". Put it in `data` too, without unzipping it.
-5. Start the game. Legends' warning about Nested Tooltips no longer shows, and you don't need to set a load order. The links appear once you start or load a campaign.
+5. Start the game. Instead of Legends' warning about Nested Tooltips, you'll see this add-on's notice: Legends doesn't officially support Nested Tooltips, this add-on is a stand-in until it does, and you use it at your own risk. Click **Ok**. You don't need to set a load order. The links appear once you start or load a campaign.
 
 **To upgrade**, replace `mod_nt_legends.zip` with the new one: the name stays the same in every release. **To remove** the mod, delete `mod_nt_legends.zip` from `data`.
 
