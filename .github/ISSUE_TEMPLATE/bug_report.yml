@@ -1,0 +1,33 @@
+name: Bug report
+description: A wrong link, a missing one, an error, or odd text in a tooltip.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! A screenshot of the tooltip helps most. Please also attach the game's `log.html` (in `Documents/Battle Brothers/`); this mod's lines in it start with `[NTL]`.
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: This mod, Legends and Nested Tooltips.
+      placeholder: "0.1.0, Legends 20.0.7, Nested Tooltips 0.5.6"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you hovered, what you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Your mod list, especially anything that changes tooltips.
+  - type: textarea
+    id: log
+    attributes:
+      label: Screenshot and log.html
+      description: Drag the files in here.

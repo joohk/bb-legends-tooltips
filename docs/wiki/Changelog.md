@@ -1,0 +1,13 @@
+# Changelog
+
+What came in with each version. The current version is **0.1.0**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+
+## 0.1.0
+
+First release. Tested with Legends 20.0.7, MSU 1.9.0, Modern Hooks 0.7.0 and Nested Tooltips 0.5.6.
+
+- **Links.** Names of perks, active skills, effects, traits, injuries, stats and perk groups in Legends' tooltips open their own tooltips, wherever a campaign shows a tooltip, battles included.
+- **Nested Tooltips works with Legends.** Perk links show Legends' own perk tooltips, with a brother's own numbers when the link is about him. Legends' colors and numbers are filled in inside nested tooltips. Legends' warning about Nested Tooltips is gone.
+- **Perk groups.** A group's tooltip lists its perks by tier. A background's "Has an aptitude for ..." and a perk's "From the ... perk group" link to it.
+- **Settings.** Switch each kind of link on or off, and link every mention instead of the first.
+- **For modders.** An API to link your own text and to add your own words.

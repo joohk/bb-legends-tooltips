@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The wiki
+    url: https://github.com/joohk/bb-legends-tooltips/wiki
+    about: How to use it, what gets linked, the settings, a FAQ, and the API for modders.
