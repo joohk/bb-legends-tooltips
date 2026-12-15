@@ -6,7 +6,7 @@ It is built on [Nested Tooltips](https://github.com/MSUTeam/nested-tooltips), th
 
 **[Download the latest release](https://github.com/joohk/bb-legends-tooltips/releases/latest)** · [Install](Getting-Started.md#install) · [What gets linked](What-Gets-Linked.md) · [FAQ](FAQ.md) · [Report a bug](https://github.com/joohk/bb-legends-tooltips/issues)
 
-Needs Legends 20.0.7 or later, with MSU, Modern Hooks and Nested Tooltips. Safe to add to a campaign in progress, and to remove from one. Version 0.1.0.
+Needs Legends 20.0.7 or later, with MSU, Modern Hooks and Nested Tooltips. Safe to add to a campaign in progress, and to remove from one. Version 0.1.1. Free to reuse: [MIT license](https://github.com/joohk/bb-legends-tooltips/blob/main/LICENSE.md).
 
 ![The Wind Reader perk's tooltip in the perk tree, with links to Ranged Defense and two perk groups, and the Ranged Defense tooltip opened from it](images/perk-tree.jpg)
 

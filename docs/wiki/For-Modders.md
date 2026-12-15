@@ -1,6 +1,6 @@
 # For Modders
 
-This mod links the tooltips the game builds: Legends' skills, perks, items, stats and so on, and Nested Tooltips' nested ones. Your mod can use the same links in its own text, add its own words, and adjust the rules. Mod id `mod_nt_legends`, namespace `::NTLegends`. The functions are in [`mod/mod_nt_legends/api.nut`](https://github.com/joohk/bb-legends-tooltips/blob/main/mod/mod_nt_legends/api.nut).
+This mod links the tooltips the game builds: Legends' skills, perks, items, stats and so on, and Nested Tooltips' nested ones. Your mod can use the same links in its own text, add its own words, and adjust the rules. Mod id `mod_nt_legends`, namespace `::NTLegends`. The code is [MIT](https://github.com/joohk/bb-legends-tooltips/blob/main/LICENSE.md): copy or adapt any of it in your own mod, keeping the notice. The functions are in [`mod/mod_nt_legends/api.nut`](https://github.com/joohk/bb-legends-tooltips/blob/main/mod/mod_nt_legends/api.nut).
 
 ## Use it guarded
 

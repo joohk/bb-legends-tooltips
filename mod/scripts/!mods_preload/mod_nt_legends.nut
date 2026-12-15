@@ -2,7 +2,7 @@
 // Legends mod, and links the names of perks, skills, effects and so on inside Legends' tooltips.
 ::NTLegends <- {
 	ID = "mod_nt_legends",
-	Version = "0.1.0",
+	Version = "0.1.1",
 	Name = "Nested Tooltips for Legends",
 	LogPrefix = "[NTL] ",
 

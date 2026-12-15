@@ -1,6 +1,10 @@
 # Changelog
 
-What came in with each version. The current version is **0.1.0**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+What came in with each version. The current version is **0.1.1**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+
+## 0.1.1
+
+- **License: MIT.** Use, copy, change and share the mod freely, in your own mods too; keep the copyright notice and the license text with what you take. 0.1.0 was "all rights reserved". Nothing in the game changed.
 
 ## 0.1.0
 

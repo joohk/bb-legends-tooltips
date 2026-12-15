@@ -28,6 +28,6 @@ Other mods can link their own text, add their own words and adjust the rules: se
 
 ## License
 
-All rights reserved, with the same permissions Reforged uses: you may download, play and read the source; no re-uploads; ask before modifying, forking or using its files; no use in paid mods. Calling its API from your own mod needs no permission. See [LICENSE.md](LICENSE.md). To ask, open an issue.
+[MIT](LICENSE.md): use, copy, change and share it freely, in your own mods too. Keep the copyright notice and the license text with the files you take.
 
-Battle Brothers is the work of Overhype Studios. Legends, MSU, Modern Hooks and Nested Tooltips are the work of their own authors and aren't included here.
+Battle Brothers is the work of Overhype Studios. Legends, MSU, Modern Hooks and Nested Tooltips are the work of their own authors: they aren't included here, and this license doesn't cover them.
