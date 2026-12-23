@@ -1,6 +1,7 @@
 // The linker's hand-kept lists. Everything else comes from Legends' own data each session (table.nut).
 // Written from a dump of Legends 20.0.7's names. Targets are script filenames, Nested Tooltips' keys, which survive a
-// rename of what the player sees. Table.getStaleListEntries() lists Aliases and Prefer entries whose script is gone.
+// rename of what the player sees. Table.getStaleListEntries() lists Aliases, Prefer, TypicalItems and HeldItems
+// entries whose script is gone.
 
 ::NTLegends.Lists <- {
 	// Other forms Legends' text uses for a thing (the exact name always works too). Form -> script filename, or
@@ -87,6 +88,28 @@
 
 	// Keywords other mods added through ::NTLegends.addKeyword (api.nut): { Text, ModID, TooltipID }
 	Custom = [],
+
+	// The item a skill borrows for its card when a link names none (item_skills.nut): skills that show something of their
+	// item (range, ammo, damage to shields, loaded or not), and those whose script doesn't say it's a weapon's
+	// (IsWeaponSkill). Any other weapon skill makes do with a plain weapon. Script filename -> scripts/items/<path>.
+	TypicalItems = {
+		aimed_shot = "weapons/hunting_bow", quick_shot = "weapons/hunting_bow", legend_full_draw_skill = "weapons/hunting_bow",
+		legend_volley_skill = "weapons/short_bow",
+		shoot_bolt = "weapons/light_crossbow", reload_bolt = "weapons/light_crossbow", legend_strafing_run_skill = "weapons/light_crossbow",
+		legend_piercing_bolt_skill = "weapons/crossbow", shoot_stake = "weapons/greenskins/goblin_crossbow",
+		fire_handgonne_skill = "weapons/oriental/handgonne", reload_handgonne_skill = "weapons/oriental/handgonne",
+		legend_line_them_up_skill = "weapons/oriental/handgonne",
+		sling_stone_skill = "weapons/legend_sturdy_sling", legend_sling_heavy_stone_skill = "weapons/staff_sling",
+		legend_shoot_stone_skill = "weapons/legend_slingshot", legend_shoot_precise_stone_skill = "weapons/legend_slingshot",
+		throw_axe = "weapons/throwing_axe", throw_javelin = "weapons/javelin", legend_piercing_javelin_skill = "weapons/javelin",
+		throw_spear_skill = "weapons/throwing_spear", throw_net = "tools/throwing_net",
+		knock_back = "shields/wooden_shield", legend_buckler_bash_skill = "shields/buckler_shield",
+		legend_backstab_skill = "weapons/knife", legend_flowing_slash_skill = "weapons/scimitar",
+		legend_halfsword_skill = "weapons/arming_sword"
+	},
+
+	// The same for skills whose tooltip looks at what the brother holds: the dummy brother really holds it
+	HeldItems = { shieldwall = "shields/wooden_shield", split_shield = "weapons/hand_axe" },
 
 	// Filename prefixes of enemies' variants of a skill (golem_bash_skill next to bash)
 	EnemyPrefixes = ["golem_", "ghost_", "kraken_", "orc_", "goblin_", "serpent_", "alp_", "legend_alp_", "legend_skin_ghoul_", "legend_shadow_alp_", "legend_ninetails_", "legend_super_", "fake_"],

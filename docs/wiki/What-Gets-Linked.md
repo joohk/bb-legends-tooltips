@@ -15,7 +15,7 @@
 
 Legends writes the same thing many ways: "stuns", "stunned" and "Stun" all open Stunned; "daze" opens Dazed; "Netted" opens Trapped in Net. Those are linked too.
 
-A weapon's tooltip lists each skill it gives on its own line, with its icon ("Bash (4 AP)"); each one is linked. In battle, the effects listed in a fighter's tooltip (Dazed, say) are linked too.
+A weapon's tooltip lists each skill it gives on its own line, with its icon ("Bash (4 AP)"); each one is linked, and opens as that weapon has it: its own costs, range and damage. The same goes for shields and thrown items. Linked anywhere else, a weapon skill shows what it does with a typical weapon, without damage numbers. In battle, the effects listed in a fighter's tooltip (Dazed, say) are linked too.
 
 Nested Tooltips' own links work too: the stat icons in tooltips (the fatigue icon opens the Fatigue tooltip), and perk icons.
 

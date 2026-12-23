@@ -8,7 +8,7 @@ It's a **compatibility add-on** for [Nested Tooltips](https://github.com/MSUTeam
 
 **[Download the latest release](https://github.com/joohk/bb-legends-tooltips/releases/latest)** · [Install](Getting-Started.md#install) · [What gets linked](What-Gets-Linked.md) · [FAQ](FAQ.md) · [Report a bug](https://github.com/joohk/bb-legends-tooltips/issues)
 
-Needs Legends 20.0.7 or later, with MSU, Modern Hooks and Nested Tooltips. Safe to add to a campaign in progress, and to remove from one. Version 0.1.3. Free to reuse: [MIT license](https://github.com/joohk/bb-legends-tooltips/blob/main/LICENSE.md).
+Needs Legends 20.0.7 or later, with MSU, Modern Hooks and Nested Tooltips. Safe to add to a campaign in progress, and to remove from one. Version 0.1.4. Free to reuse: [MIT license](https://github.com/joohk/bb-legends-tooltips/blob/main/LICENSE.md).
 
 ![The Wind Reader perk's tooltip in the perk tree, with links to Ranged Defense and two perk groups, and the Ranged Defense tooltip opened from it](images/perk-tree.jpg)
 
@@ -19,6 +19,7 @@ Needs Legends 20.0.7 or later, with MSU, Modern Hooks and Nested Tooltips. Safe 
 - **Nested Tooltips works with Legends**, unofficially:
   - perk links show Legends' own perk tooltips (with a brother's own numbers when the link is about him);
   - Legends' colors and numbers are filled in inside nested tooltips;
+  - an attack linked in a weapon's tooltip opens as that weapon has it, with its own costs and range;
   - armor and helmets with layers show their tooltips;
   - events and contracts list the weapons, armor and helmets you get;
   - at start-up, this add-on's notice takes the place of Legends' warning that Nested Tooltips "will crash your game".

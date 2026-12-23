@@ -1,6 +1,15 @@
 # Changelog
 
-What came in with each version. The current version is **0.1.3**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+What came in with each version. The current version is **0.1.4**; downloads are on the [releases page](https://github.com/joohk/bb-legends-tooltips/releases).
+
+## 0.1.4
+
+Tested with Legends 20.0.10, MSU 1.9.0, Modern Hooks 0.7.0 and Nested Tooltips 0.5.6.
+
+- **A weapon's attacks open as that weapon has them.** Hover an attack in a weapon's tooltip, and you get that weapon's version. A Militia Glaive's Decapitate link used to show a one-handed cleaver's: 4 AP and 20 fatigue, instead of the glaive's 6 and 25. Shields and thrown items work the same way.
+- **Every attack a weapon lists is a link**, also where the weapon gives it another icon or name: the Militia Glaive's Cleave, "Staff Daze", "Chain Thresh".
+- **Weapon skills linked in other text show their full tooltip.** A link to Reap in a perk's text, say, opened a short card without the skill's effects: Legends asks which weapon is used, and there was none. Now the skill borrows a typical weapon. Its damage isn't shown there, because that depends on your weapon.
+- **The zip's name now has the version in it**, like other mods: `mod_nt_legends-0.1.4.zip` (it was `mod_nt_legends.zip`). When you update, delete the old zip from your `data` folder. If you keep it, the game loads the old one.
 
 ## 0.1.3
 

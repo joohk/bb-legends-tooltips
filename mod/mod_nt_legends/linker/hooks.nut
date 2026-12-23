@@ -40,7 +40,8 @@
 		return self;
 	}
 
-	function onQuery( _query, _args, _ret )
+	// _granted: the skills the item said it grants while the tooltip was built (item_skills.nut), for an item's tooltip
+	function onQuery( _query, _args, _ret, _granted = null )
 	{
 		if (!::NTLegends.Table.IsBuilt || typeof _ret != "array")
 			return _ret;
@@ -62,7 +63,9 @@
 					::NTLegends.PerkGroups.linkBackground(_ret, entity.getBackground().getDescribedPerkTrees());
 			});
 		}
-		return ::NTLegends.Linker.linkTooltip(_ret, self);
+		local item = _granted == null ? null
+			: ::NTLegends.safeCall("reading an item's skills", @() ::NTLegends.ItemSkills.getItem(_args, _granted));
+		return ::NTLegends.Linker.linkTooltip(_ret, self, item);
 	}
 };
 
@@ -75,11 +78,11 @@
 	}
 	// A function per query, so each wrapper knows its own query's name. The wrapper takes the same parameters as the
 	// original (the UI calls onQueryTileTooltipData with a null argument it doesn't declare: passing that on would throw).
-	local function link( _query, _args, _ret )
+	local function link( _query, _args, _ret, _granted = null )
 	{
 		try
 		{
-			return ::NTLegends.LinkerHooks.onQuery(_query, _args, _ret);
+			return ::NTLegends.LinkerHooks.onQuery(_query, _args, _ret, _granted);
 		}
 		catch (e)
 		{
@@ -94,6 +97,18 @@
 			local count = infos.parameters.len() - 1;   // without "this"
 			if (count == 0)
 				return function() { return link(_query, [], __original()); };
+			if (count == 1 && _query == "onQueryUIItemTooltipData")
+				return function( _data ) {
+					// The item says which skills it grants while its tooltip is built (item_skills.nut)
+					local granted = [], ret, error = null;
+					::NTLegends.ItemSkills.Granted = granted;
+					try { ret = __original(_data); }
+					catch (e) { error = e; }
+					::NTLegends.ItemSkills.Granted = null;
+					if (error != null)
+						throw error;
+					return link(_query, [_data], ret, granted);
+				};
 			if (count == 1 && infos.parameters[1] != "...")
 				return function( _data ) { return link(_query, [_data], __original(_data)); };
 			if (count == 2 && infos.parameters[2] != "...")

@@ -10,15 +10,15 @@
 
 ## Requirements
 
-- Legends 20.0.7 or later, MSU 1.9.0 or later, Modern Hooks 0.7.0 or later, and [Nested Tooltips](https://github.com/MSUTeam/nested-tooltips/releases) 0.5.6 or later. Tested with Legends 20.0.8, MSU 1.9.0, Modern Hooks 0.7.0 and Nested Tooltips 0.5.6.
+- Legends 20.0.7 or later, MSU 1.9.0 or later, Modern Hooks 0.7.0 or later, and [Nested Tooltips](https://github.com/MSUTeam/nested-tooltips/releases) 0.5.6 or later. Tested with Legends 20.0.10, MSU 1.9.0, Modern Hooks 0.7.0 and Nested Tooltips 0.5.6.
 
 ## Install
 
 1. Download Nested Tooltips (`mod_nested_tooltips-<version>.zip`) from [its releases](https://github.com/MSUTeam/nested-tooltips/releases/latest) and put it in your Battle Brothers `data` folder (on Steam: right-click the game, **Manage > Browse local files**, then `data`). Don't unzip it.
-2. Download `mod_nt_legends.zip` from the [latest release](https://github.com/joohk/bb-legends-tooltips/releases/latest) (under Assets, not "Source code") and put it in the same folder, also without unzipping it. When upgrading, replace the old file.
+2. Download `mod_nt_legends-<version>.zip` from the [latest release](https://github.com/joohk/bb-legends-tooltips/releases/latest) (under Assets, not "Source code") and put it in the same folder, also without unzipping it. When upgrading, delete the old `mod_nt_legends` zip first: keep only one in `data`, or the game can load the older one. Up to 0.1.3 the file was called `mod_nt_legends.zip`.
 3. Start the game. Instead of Legends' warning about Nested Tooltips, you'll see this add-on's notice: Legends doesn't officially support Nested Tooltips, and you use it at your own risk. Click **Ok**. The links appear once you start or load a campaign.
 
-Safe to add to a campaign in progress, and to remove from one: delete `mod_nt_legends.zip` from `data`.
+Safe to add to a campaign in progress, and to remove from one: delete its zip from `data`.
 
 ## Bugs and feedback
 

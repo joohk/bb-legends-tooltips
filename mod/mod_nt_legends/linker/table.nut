@@ -20,6 +20,7 @@
 	ByIcon = {},           // skill icon -> [entries], for the skill lines of item tooltips
 	ByTarget = {},         // target -> entry (the exact-name one)
 	GroupsByFirstWord = {},  // perk groups, by the first word of their name, for the perk group footer (perk_groups.nut)
+	KeyByPath = {},        // skill script path -> its key (a Skill+ link's name), every script Nested Tooltips registered
 	AllByTarget = {},      // the same, ambiguous names included: what aliases may point at ("Reload Bolt" -> reload_bolt)
 	Stats = { Built = 0, Created = 0, Failed = [], Skipped = 0, Millis = 0 },
 
@@ -93,6 +94,7 @@
 		this.ByIcon = {};
 		this.ByTarget = {};
 		this.GroupsByFirstWord = {};
+		this.KeyByPath = {};
 		this.AllByTarget = {};
 		this.Stats = { Built = 0, Created = 0, Failed = [], Skipped = 0, Millis = 0 };
 	}
@@ -179,6 +181,7 @@
 		foreach (key, value in ::MSU.NestedTooltips.SkillObjectsByFilename)
 		{
 			local path = typeof value == "string" ? value : ::IO.scriptFilenameByHash(value.ClassNameHash);
+			this.KeyByPath[path] <- key;
 			local kind = this.getKind(path);
 			if (kind == null)
 				continue;
@@ -331,6 +334,13 @@
 		foreach (name, key in ::NTLegends.Lists.Prefer)
 			if (!(("Skill+" + key) in this.AllByTarget))
 				stale.push("prefer " + name + " -> " + key);
+		local items = {};
+		foreach (value in ::MSU.NestedTooltips.ItemObjectsByFilename)
+			items[typeof value == "string" ? value : ::IO.scriptFilenameByHash(value.ClassNameHash)] <- true;
+		foreach (list in [::NTLegends.Lists.TypicalItems, ::NTLegends.Lists.HeldItems])
+			foreach (key, item in list)
+				if (!(("scripts/skills/actives/" + key) in this.KeyByPath) || !(("scripts/items/" + item) in items))
+					stale.push("item " + key + " -> " + item);
 		return stale;
 	}
 };

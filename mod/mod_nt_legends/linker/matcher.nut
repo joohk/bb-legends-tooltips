@@ -16,8 +16,9 @@
 //   "Wooden Flail"), any trait or injury (Brave, Quick, Sick); nor are Lists.ColoredOnly aliases.
 // - Not the stat a line's stat icon is about (or its family: fatigue and max fatigue): Nested Tooltips links the icon.
 // - Each thing is linked once per tooltip (Config.FirstMentionOnly).
-// - Skill lines of item tooltips (an entry whose icon is a skill's icon, text starting with its name) link that name;
-//   a skill line naming a skill the table doesn't know gets no link.
+// - Skill lines of item tooltips (an entry whose icon is a skill's icon, text starting with its name) link that name: by
+//   the skills the item grants (item_skills.nut), else by the icon. Any other skill line gets no link.
+// - In an item's tooltip, a link to a skill that item grants names the item, so it opens the item's own version.
 // - "•", "—" and the like are neither words nor sentence ends; words inside links and images don't count either.
 //   Sentences end at ".", "!", "?" and line breaks (not ":", which Legends puts before references).
 // - Quoted names count ("the 'Cocky' trait"). Lists.DenyWords applies to any plain-text name (deny() can add longer ones).
@@ -94,6 +95,15 @@
 		this.LinkCache[key] <- link;
 		this.LinkCacheSize++;
 		return link;
+	}
+
+	// The tooltip ID a link to _entry opens. A skill that the tooltip's own item grants: with the item's data.
+	function getLinkID( _entry, _ctx )
+	{
+		if (_entry.LinkMod != null)
+			return _entry.Key;
+		local item = "Item" in _ctx ? _ctx.Item : null;
+		return item != null && _entry.Target in item.Targets ? _entry.Target + item.Data : _entry.Target;
 	}
 
 	// Another mod's tooltip exists (its mod is known to MSU, the ID is in its table); a missing one is logged once
@@ -224,7 +234,7 @@
 		// Not the stat a line's stat icon is about: Nested Tooltips links the icon already ("-25% Max Fatigue")
 		if (chosen.Kind == "stat" && this.isIconsStat(_ctx, chosen.Target))
 			return skip;
-		local link = this.makeLink(_text.slice(_i, _i + length), chosen.LinkMod == null ? chosen.Target : chosen.Key, chosen.LinkMod);
+		local link = this.makeLink(_text.slice(_i, _i + length), this.getLinkID(chosen, _ctx), chosen.LinkMod);
 		if (link == null)
 			return skip;
 		_ctx.Linked[chosen.Target] <- true;
@@ -442,27 +452,31 @@
 	}
 
 	// An item tooltip's line for a skill the item grants (Legends: icon = the skill's icon, text = its name + " (AP,
-	// Fat)"). Linked by the icon when the icon is known; a line with a skill icon and a name the table doesn't know (an
-	// item renames the skill: "Staff Daze", "Chain Thresh") gets no link at all rather than a link for part of the name.
+	// Fat)"). Linked as the item's own skill when the item said it grants it (_ctx.Item), whatever its name and icon
+	// ("Staff Daze"; a Militia Glaive's Cleave has another icon than an axe's), else by the icon when the icon is known.
+	// A line with a skill icon and a name neither knows gets no link at all rather than a link for part of the name.
 	// Returns the line's new text, or null when it isn't a skill line.
 	function linkIconLine( _text, _icon, _ctx )
 	{
 		if (typeof _icon != "string")
 			return null;
+		local candidates = "Item" in _ctx && _ctx.Item != null ? _ctx.Item.Entries.filter(@(_i, _e) _e.Icon == _icon) : [];
 		if (_icon in ::NTLegends.Table.ByIcon)
+			candidates.extend(::NTLegends.Table.ByIcon[_icon]);
+		// The longest name that fits; of two the same, the item's own
+		local best = null;
+		foreach (e in candidates)
+			if ((best == null || e.Text.len() > best.Text.len()) && _text.find(e.Text) == 0 && this.endsWord(_text, e.Text.len()) && this.isEnabled(e))
+				best = e;
+		if (best != null)
 		{
-			foreach (e in ::NTLegends.Table.ByIcon[_icon])
-			{
-				if (_text.find(e.Text) != 0 || !this.endsWord(_text, e.Text.len()) || !this.isEnabled(e))
-					continue;
-				if (e.Target in _ctx.Self || (this.Config.FirstMentionOnly && e.Target in _ctx.Linked))
-					return _text;
-				local link = this.makeLink(e.Text, e.LinkMod == null ? e.Target : e.Key, e.LinkMod);
-				if (link == null)
-					return _text;
-				_ctx.Linked[e.Target] <- true;
-				return link + _text.slice(e.Text.len());
-			}
+			if (best.Target in _ctx.Self || (this.Config.FirstMentionOnly && best.Target in _ctx.Linked))
+				return _text;
+			local link = this.makeLink(best.Text, this.getLinkID(best, _ctx), best.LinkMod);
+			if (link == null)
+				return _text;
+			_ctx.Linked[best.Target] <- true;
+			return link + _text.slice(best.Text.len());
 		}
 		if (_icon.find("skills/") == 0 && _text.find(" (") != null)
 			return _text;
@@ -483,15 +497,16 @@
 		}
 	}
 
-	// Link the entries of a tooltip in place; _self = {target: true} for the tooltip's own thing
-	function linkTooltip( _tooltip, _self )
+	// Link the entries of a tooltip in place; _self = {target: true} for the tooltip's own thing, _item = the item it's
+	// about, if it grants skills (::NTLegends.ItemSkills.getItem)
+	function linkTooltip( _tooltip, _self, _item = null )
 	{
 		if (typeof _tooltip != "array" || !::NTLegends.Table.IsBuilt)
 			return _tooltip;
 		this.syncConfig();
 
-		// The same tooltip again (same texts, same own thing) gets the same links
-		local selfKey = "";
+		// The same tooltip again (same texts, same own thing, same item) gets the same links
+		local selfKey = _item == null ? "" : _item.Data + ";";
 		foreach (t, _ in _self)
 			selfKey += t + ";";
 		local key = selfKey;
@@ -514,7 +529,7 @@
 		}
 
 		// All texts first, then written back: an error midway leaves the tooltip as it was
-		local ctx = { Self = _self, Linked = {}, Icon = null };
+		local ctx = { Self = _self, Linked = {}, Icon = null, Item = _item };
 		local texts = [];
 		foreach (entry in entries)
 		{
